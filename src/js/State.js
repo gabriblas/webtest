@@ -81,6 +81,8 @@ class State {
         this.interactiveDraw = this.interactiveDraw.bind(this);
         this.toggleDraw = this.toggleDraw.bind(this);
         this.draw = this.draw.bind(this);
+        this.interrupt = this.interrupt.bind(this);
+        this.makePdf = this.makePdf.bind(this);
     }
 
 
@@ -162,6 +164,7 @@ class State {
             }));
 
             // update UI
+            console.log("Here");
             const processed = Math.min(i + BATCH_SIZE, links.length);
             const percent = Math.round((processed / links.length) * 100);
             visualElements.progress.style.width = percent + "%";
@@ -206,6 +209,7 @@ class State {
     }
 
     draw() {
+        console.log("while");
         let size = this.size * this.pdf2canvas;
         let xo = this.x * this.pdf2canvas + visualElements.canvas_fg.width / 2;
         let yo = -this.y * this.pdf2canvas + visualElements.canvas_fg.height / 2;

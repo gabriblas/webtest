@@ -5,9 +5,12 @@ import { textarea, render, syncScroll } from './textEditor';
 
 let options = new State();
 
-window.addEventListener('load', () => {
+window.addEventListener('load', async () => {
     setTheme();
-    options.setBg();
+    await options.setBg();
+    console.log("before");
+    options.draw();
+    console.log("after");
 
     // Init tooltips
     const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
@@ -48,15 +51,15 @@ function downloadPDF(pdfBytes, name) {
 }
 
 document.getElementById('generateBtn').addEventListener('click', async () => {
-    // document.getElementById("downloadGroup").setAttribute("hidden", "");
-    // document.getElementById("progressGroup").classList.remove("d-none");
-    // document.getElementById("progressGroup").classList.add("d-flex");
-    // options.progress.style.width = "0%";
-    // options.progress.setAttribute("aria-valuenow", 0);
+    document.getElementById("downloadGroup").setAttribute("hidden", "");
+    document.getElementById("progressGroup").classList.remove("d-none");
+    document.getElementById("progressGroup").classList.add("d-flex");
+    document.getElementById("progressDone").style.width = "0%";
+    document.getElementById("progressDone").setAttribute("aria-valuenow", 0);
 
     const pdfBytes = await options.makePdf();
-    // options.progress.style.width = "100%";
-    // options.progress.setAttribute("aria-valuenow", 100);
+    document.getElementById("progressDone").style.width = "100%";
+    document.getElementById("progressDone").setAttribute("aria-valuenow", 100);
 
     if (pdfBytes != null) {
         downloadPDF(pdfBytes, options.fileName);

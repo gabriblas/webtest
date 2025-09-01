@@ -233,10 +233,14 @@ class State {
 }
 
 function makeQR(content, ecLevel) {
-    const svg = new QRCode({ content, padding: 4, width: 1, height: 1, ecl: ecLevel, join: true }).svg();
-    const start = svg.indexOf('d="') + 3;
-    const end = svg.indexOf('" /></svg>');
-    return svg.substring(start, end);
+    try {
+        const svg = new QRCode({ content, padding: 4, width: 1, height: 1, ecl: ecLevel, join: true }).svg();
+        const start = svg.indexOf('d="') + 3;
+        const end = svg.indexOf('" /></svg>');
+        return svg.substring(start, end);
+    } catch {
+        throw "Unable to process content: " + content;
+    }
 }
 
 function hex2rgb(hex) {

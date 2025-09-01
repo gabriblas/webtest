@@ -107,7 +107,7 @@ class State {
 
         // Container size: scale to fit while keeping aspect ratio
         const containerWidth = visualElements.canvas_bg.parentElement.clientWidth;
-        const containerHeight = 300; // todo: adapt to screen?
+        const containerHeight = visualElements.canvas_bg.parentElement.parentElement.clientWidth;
         this.pdf2canvas = Math.min(containerWidth / this.bgWidth, containerHeight / this.bgHeight);
         const scaledViewport = this.pdfjsPage.getViewport({ scale: this.pdf2canvas });
 
@@ -164,7 +164,6 @@ class State {
             }));
 
             // update UI
-            console.log("Here");
             const processed = Math.min(i + BATCH_SIZE, links.length);
             const percent = Math.round((processed / links.length) * 100);
             visualElements.progress.style.width = percent + "%";
@@ -200,6 +199,7 @@ class State {
             rot = Math.round(rot / 15) * 15;
         }
 
+        // transform to pdf-based coordinates and save
         this.x = ((this.xo - visualElements.canvas_fg.width / 2) / this.pdf2canvas).toFixed(3);
         this.y = -((this.yo - visualElements.canvas_fg.height / 2) / this.pdf2canvas).toFixed(3);
         this.size = (size / this.pdf2canvas).toFixed(3);
@@ -209,7 +209,6 @@ class State {
     }
 
     draw() {
-        console.log("while");
         let size = this.size * this.pdf2canvas;
         let xo = this.x * this.pdf2canvas + visualElements.canvas_fg.width / 2;
         let yo = -this.y * this.pdf2canvas + visualElements.canvas_fg.height / 2;
@@ -220,7 +219,7 @@ class State {
             .translate(-size / 2, -size / 2)
             .scale(size, size);
 
-
+        let link = this.links[0] || "Anteprima";
         const ctx = visualElements.ctx_fg;
         ctx.clearRect(0, 0, visualElements.canvas_fg.width, visualElements.canvas_fg.height);
         ctx.save();
@@ -228,7 +227,7 @@ class State {
         ctx.fillStyle = this.bgHex + (this.bgAlpha === 1 ? "ff" : "00");
         ctx.fill(new Path2D("M0,0 H1 V1 H0 Z"));
         ctx.fillStyle = this.fgHex + (this.fgAlpha === 1 ? "ff" : "00");
-        ctx.fill(new Path2D(makeQR("Anteprima", this.ecLevel)));
+        ctx.fill(new Path2D(makeQR(link, this.ecLevel)));
         ctx.restore();
     }
 }

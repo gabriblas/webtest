@@ -135,6 +135,10 @@
                                     <option value="H" selected>H (alta)</option>
                                 </select>
                             </div>
+                            <div class="form-text" id="interactiveInstructions">Cliccare sull'immagine per disegnare il
+                                QR code, premere
+                                <code>alt</code> per rotazione libera.
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -145,10 +149,10 @@
         <div class="col-lg-6">
             <div class="card shadow-lg border-0 rounded-3 h-100">
                 <div class="card-header d-flex align-items-center justify-content-between">
-                    <h6 class="mb-0"><i class="bi bi-eye me-1"></i> Anteprima</h6>
+                    <h6 class="mb-0 text-nowrap flex-shrink-0"><i class="bi bi-eye me-1"></i> Anteprima</h6>
                     <div class="d-flex align-items-center gap-2 flex-grow-1 justify-content-end">
                         <!-- Download group -->
-                        <div class="input-group input-group-sm w-50" id="downloadGroup">
+                        <div class="input-group input-group-sm w-75 justify-content-end" id="downloadGroup">
                             <input type="text" class="form-control" id="fileName" title="Nome del file"
                                 placeholder="tickets.pdf" style="max-width: 200px;">
                             <button class="btn btn-primary" id="generateBtn">
@@ -156,7 +160,7 @@
                             </button>
                         </div>
                         <!-- Progress group -->
-                        <div class="d-none align-items-center gap-2 w-50" id="progressGroup">
+                        <div class="d-none align-items-center gap-2 w-50 mw-50 justify-content-end" id="progressGroup">
                             <div class="progress flex-grow-1 d-flex" id="progressFull" role="progressbar">
                                 <div class="progress-bar progress-bar-striped progress-bar-animated" id="progressDone"
                                     style="width: 55%">
@@ -171,9 +175,8 @@
                     hidden>
                     <div class="canvas-stack" style="grid-area: 1/1;display: grid;place-items: center;">
                         <canvas id="canvas_bg" class="border rounded" style="grid-area: 1/1;"></canvas>
-                        <canvas id="canvas_fg" class="border rounded" style="grid-area: 1/1;" data-bs-toggle="tooltip"
-                            data-bs-placement="right" data-bs-html="true"
-                            data-bs-title="Click per disegnare il QR code, <code>alt</code> per rotazione libera."></canvas>
+                        <canvas id="canvas_fg" class="border rounded"
+                            style="grid-area: 1/1;cursor: crosshair;"></canvas>
                     </div>
                 </div>
             </div>

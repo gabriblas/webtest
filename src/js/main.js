@@ -8,9 +8,7 @@ let options = new State();
 window.addEventListener('load', async () => {
     setTheme();
     await options.setBg();
-    console.log("before");
     options.draw();
-    console.log("after");
 
     // Init tooltips
     const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
@@ -24,6 +22,7 @@ textarea.addEventListener('scroll', syncScroll);
 window.addEventListener('load', () => { render(); syncScroll(); });
 
 document.getElementById('bgInput').addEventListener("change", options.draw);
+document.getElementById('links').addEventListener("change", options.draw);
 document.getElementById('qrSize').addEventListener("change", options.draw);
 document.getElementById('posX').addEventListener("change", options.draw);
 document.getElementById('posY').addEventListener("change", options.draw);
@@ -33,8 +32,7 @@ document.getElementById('fgColor').addEventListener("change", options.draw);
 document.getElementById('bgColorAlpha').addEventListener("change", options.draw);
 document.getElementById('bgColor').addEventListener("change", options.draw);
 document.getElementById('ecLevel').addEventListener("change", options.draw);
-document.getElementById('bgInput').addEventListener('change', async () => { updatePDF(); makePreview(); });
-document.getElementById('bgInput').addEventListener('change', async () => { options.setBg() });
+document.getElementById('bgInput').addEventListener('change', async () => { await options.setBg(); options.draw() });
 
 
 
@@ -81,5 +79,5 @@ if (!isTouch) {
     document.getElementById("canvas_fg").addEventListener("click", options.toggleDraw);
     document.getElementById("canvas_fg").addEventListener("mousemove", options.interactiveDraw);
 } else {
-    document.getElementById("canvas_fg").removeAttribute("data-bs-toggle");
+    document.getElementById("interactiveInstructions").setAttribute("hidden", "");
 }
